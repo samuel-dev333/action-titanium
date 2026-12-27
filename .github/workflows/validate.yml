@@ -89,7 +89,7 @@ jobs:
           DEFAULT_BRANCH: main
           GITHUB_TOKEN: ${{ github.token }}
           VALIDATE_ALL_CODEBASE: true
-          FILTER_REGEX_INCLUDE: '(^action\\.yml$|^\\.github/.*\\.ya?ml$)'
+          FILTER_REGEX_INCLUDE: '(^action\.yml$|^\.github/.*\.ya?ml$)'
           VALIDATE_GITHUB_ACTIONS: true
           VALIDATE_YAML: true
           LOG_LEVEL: NOTICE
