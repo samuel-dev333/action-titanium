@@ -13,7 +13,7 @@ Action composta reutilizável para configurar, compilar e testar o compilador Ti
 ```yaml
 - name: Build and test Titanium
   id: titanium
-  uses: samuel-dev333/action-titanium@main
+  uses: samuel-dev333/action-titanium@01e31a7e04eb54fb7750e1ad51e99536aac623e5
   with:
     llvm-dir: ${{ env.LLVM_DIR }}
     build-dir: build
