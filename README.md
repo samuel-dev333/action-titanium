@@ -1,4 +1,4 @@
-# Titanium Build Action
+# Titanium Build Action v1.26.4.1
 
 Action composta reutilizável para configurar, compilar e testar o compilador Titanium (C++17/LLVM).
 
@@ -7,6 +7,10 @@ Action composta reutilizável para configurar, compilar e testar o compilador Ti
 - Código-fonte da Titanium já disponível no workspace do workflow chamador.
 - CMake, Ninja e compilador C++17 no `PATH`.
 - Instalação de desenvolvimento LLVM completa, incluindo `LLVMConfig.cmake`.
+
+## Versão
+
+Versão da Action: `1.26.4.1`.
 
 ## Uso
 
