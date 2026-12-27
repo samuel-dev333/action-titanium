@@ -17,7 +17,7 @@ Versão da Action: `1.26.4.1`.
 ```yaml
 - name: Build and test Titanium
   id: titanium
-  uses: samuel-dev333/action-titanium@01e31a7e04eb54fb7750e1ad51e99536aac623e5
+  uses: samuel-dev333/action-titanium@ac0cd775ca1762a55550d5e5d956478ce9beebf4
   with:
     llvm-dir: ${{ env.LLVM_DIR }}
     build-dir: build
