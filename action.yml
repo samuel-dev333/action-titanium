@@ -1,4 +1,4 @@
-name: Titanium Build
+name: Titanium Build 1.26.4.1
 description: Configure, compile, test and validate the Titanium compiler with CMake and LLVM.
 author: Samuel-Dev333
 
@@ -20,6 +20,9 @@ inputs:
     default: "true"
 
 outputs:
+  action-version:
+    description: Semantic version of this reusable action.
+    value: ${{ steps.build.outputs.action-version }}
   compiler-path:
     description: Absolute path to the compiled titc executable.
     value: ${{ steps.build.outputs.compiler-path }}
@@ -45,6 +48,8 @@ runs:
       id: build
       shell: bash
       env:
+        ACTION_VERSION: "1.26.4.1"
+      env:
         BUILD_DIR_INPUT: ${{ inputs.build-dir }}
       run: |
         set -euo pipefail
@@ -53,6 +58,7 @@ runs:
         test -x "$COMPILER_PATH"
         "$COMPILER_PATH" --version
         echo "compiler-path=$COMPILER_PATH" >> "$GITHUB_OUTPUT"
+        echo "action-version=$ACTION_VERSION" >> "$GITHUB_OUTPUT"
 
     - name: Run Titanium tests
       if: ${{ inputs.run-tests == 'true' }}
