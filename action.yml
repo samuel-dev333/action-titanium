@@ -1,0 +1,64 @@
+name: Titanium Build
+description: Configure, compile, test and validate the Titanium compiler with CMake and LLVM.
+author: Samuel-Dev333
+
+inputs:
+  llvm-dir:
+    description: Absolute path to the LLVM CMake package directory.
+    required: true
+  build-dir:
+    description: CMake build directory.
+    required: false
+    default: build
+  build-type:
+    description: CMake build configuration.
+    required: false
+    default: Release
+  run-tests:
+    description: Run the CTest test suite.
+    required: false
+    default: "true"
+
+outputs:
+  compiler-path:
+    description: Absolute path to the compiled titc executable.
+    value: ${{ steps.build.outputs.compiler-path }}
+
+runs:
+  using: composite
+  steps:
+    - name: Configure Titanium
+      shell: bash
+      env:
+        LLVM_DIR_INPUT: ${{ inputs.llvm-dir }}
+        BUILD_DIR_INPUT: ${{ inputs.build-dir }}
+        BUILD_TYPE_INPUT: ${{ inputs.build-type }}
+      run: |
+        set -euo pipefail
+        test -n "$LLVM_DIR_INPUT"
+        test -f "$LLVM_DIR_INPUT/LLVMConfig.cmake"
+        cmake -S . -B "$BUILD_DIR_INPUT" -G Ninja \
+          -DCMAKE_BUILD_TYPE="$BUILD_TYPE_INPUT" \
+          -DLLVM_DIR="$LLVM_DIR_INPUT"
+
+    - name: Build Titanium
+      id: build
+      shell: bash
+      env:
+        BUILD_DIR_INPUT: ${{ inputs.build-dir }}
+      run: |
+        set -euo pipefail
+        cmake --build "$BUILD_DIR_INPUT" --parallel 2
+        COMPILER_PATH="$PWD/$BUILD_DIR_INPUT/titc"
+        test -x "$COMPILER_PATH"
+        "$COMPILER_PATH" --version
+        echo "compiler-path=$COMPILER_PATH" >> "$GITHUB_OUTPUT"
+
+    - name: Run Titanium tests
+      if: ${{ inputs.run-tests == 'true' }}
+      shell: bash
+      env:
+        BUILD_DIR_INPUT: ${{ inputs.build-dir }}
+      run: |
+        set -euo pipefail
+        ctest --test-dir "$BUILD_DIR_INPUT" --output-on-failure
