@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: read
     env:
-      TITANIUM_ACTION_VERSION: "1.26.9.1"
+      TITANIUM_ACTION_VERSION: "1.26.10.1"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -69,8 +69,8 @@ jobs:
       contents: read
       pull-requests: read
       security-events: write
-    uses: samuel-dev333/Workflow-Security/.github/workflows/security.yml@e35f59f18c01f24ea6c9ca3a6266c68d03ab129e
+    uses: samuel-dev333/Workflow-Security/.github/workflows/security.yml@a7696e6b1029c6bf689d25f36142fc4c2f8a360c
     with:
       scan_source: true
       upstream_results: ${{ toJSON(needs) }}
-      required_upstream_jobs: ${{ github.event_name == 'issues' && 'summarize-issue' || 'validate-metadata' }}
+      required_upstream_jobs: ${{ github.event_name == 'issues' && '{"summarize-issue":"Summarize new issue"}' || '{"validate-metadata":"Validate composite action"}' }}
