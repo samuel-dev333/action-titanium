@@ -8,6 +8,8 @@ on:
   workflow_dispatch:
   issues:
     types: [opened]
+  schedule:
+    - cron: "15 14 * * 0"
 
 permissions: {}
 
@@ -57,6 +59,17 @@ jobs:
         run: gh issue comment "$ISSUE_NUMBER" --body "$RESPONSE"
 
   security-audit:
+    name: Centralized Workflow-Security audit
+    if: github.event_name != 'issues'
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+      security-events: write
+      id-token: write
+    uses: samuel-dev333/Workflow-Security/.github/workflows/security.yml@06920c1183fb9b036ce7a5caba37cea94294d50a
+    with:
+      scan_source: true
     name: Security audit and workflow lint
     if: github.event_name != 'issues'
     runs-on: ubuntu-26.04
