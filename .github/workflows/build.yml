@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: read
     env:
-      TITANIUM_ACTION_VERSION: "1.26.7.1"
+      TITANIUM_ACTION_VERSION: "1.26.8.1"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -69,7 +69,7 @@ jobs:
       contents: read
       pull-requests: read
       security-events: write
-    uses: samuel-dev333/Workflow-Security/.github/workflows/security.yml@5ddeb29cb72993848da3e15c93ba5d2abff23e60
+    uses: samuel-dev333/Workflow-Security/.github/workflows/security.yml@f1a8be59961b908072bfba0e783668879b88250e
     with:
       scan_source: true
       upstream_results: ${{ toJSON(needs) }}
