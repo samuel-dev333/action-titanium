@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: read
     env:
-      TITANIUM_ACTION_VERSION: "1.26.6.1"
+      TITANIUM_ACTION_VERSION: "1.26.7.1"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -59,12 +59,18 @@ jobs:
         run: gh issue comment "$ISSUE_NUMBER" --body "$RESPONSE"
 
   security-audit:
-    name: Centralized Workflow-Security audit
-    if: github.event_name != 'issues'
+    name: Final Workflow-Security audit
+    needs:
+      - validate-metadata
+      - summarize-issue
+    if: always()
     permissions:
       actions: read
       contents: read
       pull-requests: read
-    uses: samuel-dev333/Workflow-Security/.github/workflows/security.yml@6c41ebd87a6d6864a5bbea1e5bae7b82075505c7
+      security-events: write
+    uses: samuel-dev333/Workflow-Security/.github/workflows/security.yml@5ddeb29cb72993848da3e15c93ba5d2abff23e60
     with:
       scan_source: true
+      upstream_results: ${{ toJSON(needs) }}
+      required_upstream_jobs: ${{ github.event_name == 'issues' && 'summarize-issue' || 'validate-metadata' }}

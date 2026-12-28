@@ -1,4 +1,4 @@
-# Titanium Build Action v1.26.6.1
+# Titanium Build Action v1.26.7.1
 
 Action composta reutilizável para configurar, compilar e testar o compilador Titanium (C++17/LLVM).
 
@@ -10,14 +10,14 @@ Action composta reutilizável para configurar, compilar e testar o compilador Ti
 
 ## Versão
 
-Versão da Action: `1.26.6.1`.
+Versão da Action: `1.26.7.1`.
 
 ## Uso
 
 ```yaml
 - name: Build and test Titanium
   id: titanium
-  uses: samuel-dev333/action-titanium@76b1359195378b75444939f85e646d6c672cebaa
+  uses: samuel-dev333/action-titanium@<COMMIT_SHA>
   with:
     llvm-dir: ${{ env.LLVM_DIR }}
     build-dir: build
@@ -28,7 +28,7 @@ Versão da Action: `1.26.6.1`.
   run: echo "${{ steps.titanium.outputs.compiler-path }}"
 ```
 
-Em workflows de produção, prefira fixar `uses` em um SHA completo revisado, em vez da referência mutável `main`.
+Substitua `<COMMIT_SHA>` pelo SHA completo e revisado da versão que será usada em produção.
 
 ## Entradas
 
