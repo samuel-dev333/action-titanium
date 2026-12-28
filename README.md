@@ -1,4 +1,4 @@
-# Titanium Build Action v1.26.4.1
+# Titanium Build Action v1.26.5.1
 
 Action composta reutilizável para configurar, compilar e testar o compilador Titanium (C++17/LLVM).
 
@@ -10,7 +10,7 @@ Action composta reutilizável para configurar, compilar e testar o compilador Ti
 
 ## Versão
 
-Versão da Action: `1.26.4.1`.
+Versão da Action: `1.26.5.1`.
 
 ## Uso
 
@@ -46,6 +46,19 @@ Em workflows de produção, prefira fixar `uses` em um SHA completo revisado, em
 | `compiler-path` | Caminho absoluto do executável `titc` compilado. |
 
 A Action não instala LLVM, não publica Releases e não envia pacotes. O workflow chamador deve fornecer a toolchain, executar validações específicas da plataforma e controlar a publicação.
+
+## Android/Termux
+
+A Action compila o executável host `titc`, executa o CTest e verifica que os quatro backends Android estão registrados. Os testes do compilador também validam a emissão de objetos ELF Android.
+
+Para criar e executar um ELF no próprio Termux, use o script completo do repositório Titanium:
+
+```sh
+pkg install clang cmake ninja llvm binutils git
+./scripts/build-android-termux.sh
+```
+
+A Action não emula um dispositivo Android nem afirma que um executável foi executado em todas as ABIs. A validação de linkedição Android com NDK ocorre no CI do repositório Linguagem-Titanium; a execução nativa no Termux deve ser confirmada no dispositivo correspondente.
 
 ## Validação
 
