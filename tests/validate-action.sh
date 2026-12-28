@@ -22,6 +22,6 @@ grep -Fq '"$COMPILER_PATH" targets' "$ACTION_FILE"
 grep -Fq 'android-arm64 -> aarch64-linux-android21' "$ACTION_FILE"
 grep -Fq 'android-armv7 -> armv7a-linux-androideabi21' "$ACTION_FILE"
 grep -Fq 'Android/Termux' "$README_FILE"
-grep -Fq '1.26.10.1' "$README_FILE"
+grep -Fq '1.26.11.1' "$README_FILE"
 
 echo "Titanium Action $EXPECTED_VERSION metadata and required command checks passed."
