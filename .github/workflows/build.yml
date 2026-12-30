@@ -73,7 +73,12 @@ jobs:
     with:
       scan_source: true
       scan_artifact: false
+      artifact_name: ""
       artifact_image_required: false
+      trivy_ignore_file: ""
       enable_codeql: false
+      codeql_languages: cpp
+      codeql_build_mode: autobuild
+      codeql_build_command: ""
       upstream_results: ${{ toJSON(needs) }}
       required_upstream_jobs: ${{ github.event_name == 'issues' && '{"summarize-issue":"Summarize new issue"}' || '{"validate-metadata":"Validate composite action"}' }}
