@@ -69,8 +69,11 @@ jobs:
       contents: read
       pull-requests: read
       security-events: write
-    uses: samuel-dev333/Workflow-Security/.github/workflows/security.yml@f737a446a156f10fdfe9c97482b5f4ccc35a9848
+    uses: samuel-dev333/Workflow-Security/.github/workflows/security.yml@fbfacf1a4eeb0fcb20264cb8b536bf583bb401de
     with:
       scan_source: true
+      scan_artifact: false
+      artifact_image_required: false
+      enable_codeql: false
       upstream_results: ${{ toJSON(needs) }}
       required_upstream_jobs: ${{ github.event_name == 'issues' && '{"summarize-issue":"Summarize new issue"}' || '{"validate-metadata":"Validate composite action"}' }}
