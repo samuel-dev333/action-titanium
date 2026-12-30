@@ -1,4 +1,4 @@
-# Titanium Build Action v1.26.11.1
+# Titanium Build Action v1.26.11.2
 
 Action composta reutilizável para configurar, compilar e testar o compilador Titanium (C++17/LLVM).
 
@@ -10,7 +10,7 @@ Action composta reutilizável para configurar, compilar e testar o compilador Ti
 
 ## Versão
 
-Versão da Action: `1.26.11.1`.
+Versão da Action: `1.26.11.2`.
 
 ## Uso
 
